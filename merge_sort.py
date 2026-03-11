@@ -1,5 +1,5 @@
-import sys
-sys.stdin = open('merge_sort.txt', 'r')
+# import sys
+# sys.stdin = open('merge_sort.txt', 'r')
 
 def merge(left, right):
 
@@ -29,6 +29,8 @@ def merge(left, right):
 
 def merge_sort(li):
 
+    global cnt
+
     if len(li) == 1:
         return li
 
@@ -39,6 +41,9 @@ def merge_sort(li):
     left_list = merge_sort(left)
     right_list = merge_sort(right)
 
+    if left_list[-1] > right_list[-1]:
+        cnt += 1
+
     merge_list = merge(left_list,right_list)
     return merge_list
 
@@ -48,7 +53,8 @@ for tc in range(1, T+1):
     N = int(input())
     arr = list(map(int, input().split()))
     # print(arr)
+    cnt = 0
 
     sorted_arr = merge_sort(arr)
-    print(f'#{tc} {sorted_arr[N//2]}')  # 한 개의 값이 더 필요합니다.
+    print(f'#{tc} {sorted_arr[N//2]} {cnt}')
 
