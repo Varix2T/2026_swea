@@ -50,5 +50,5 @@ for tc in range(1, T+1):
     # print(arr)
 
     sorted_arr = merge_sort(arr)
-    print(f'#{tc} {sorted_arr[N//2]}')
+    print(f'#{tc} {sorted_arr[N//2]}')  # 한 개의 값이 더 필요합니다.
 
