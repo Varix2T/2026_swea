@@ -46,5 +46,5 @@ for tc in range(1, T+1):
     # 함수
     permu(1)
 
-    print(f'{tc} {min_fee}')
+    print(f'#{tc} {min_fee}')
 
