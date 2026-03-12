@@ -1,35 +1,32 @@
 import sys
 sys.stdin = open('min_production_fee.txt', 'r')
 
-# def f(cnt,prev):
-#
-#     if cnt == N:
-#         print(*n_path)
-#         return
-#
-#     for i in range(prev+1, len(path)):
-#         n_path.append(path[i])
-#         f(cnt+1, i)
-#         n_path.pop()
+def permu(k):
 
-def recur(row, col, cur_sum):
+    if k == N:
+        global min_fee
+        fee_sum = 0
 
-    global min_fee
+        for i in range(1, N):
+            fin = result + [0]
 
-    if min_fee >= cur_fee:
-        return
+            for f in range(1, len(fin)-1):
+                fee_sum += arr[fin[f]][fin[f+1]]
 
-    if row == N-1 and col == N-1:
-        if min_fee >= cur_fee:
-            min_fee = cur_fee
+            if min_fee > fee_sum:
+                min_fee = fee_sum
 
-        return
+                return
 
-    if row+1 < N:
-        recur(row+1, col, cur_sum + arr[row+1][col])
+    for i in range(N):
+        if visited[i]:
+            continue
 
-    if col+1 < N:
-        recur(row, col+1, cur_sum + arr[row][col+1])
+        visited[i] = True
+        result[k] = i
+        permu(k+1)
+        visited[i] = False
+
 
 T = int(input())
 for tc in range(1, T+1):
@@ -39,22 +36,15 @@ for tc in range(1, T+1):
 
     # print(arr)
 
-    visited_r = [0] * N
-    visited_c = [0] * N
-    path = []
-    n_path = []
+    visited = [False] * N
+    result = [-1] * N
 
+    result[0] = 0
+    visited[0] = True
     min_fee = 100*N
-    cur_fee = 0
 
-    # f(0,0,arr[0][0])
+    # 함수
+    permu(1)
 
-    for row in range(N):
-        for col in range(N):
-            path.append([row, col])
-
-    # print(path)
-
-    # f(0,-1)
     print(f'{tc} {min_fee}')
 
