@@ -1,5 +1,5 @@
-# import sys
-# sys.stdin = open("electric_cart.txt", "r")
+import sys
+sys.stdin = open("electric_cart.txt", "r")
 
 
 def permu(k):
