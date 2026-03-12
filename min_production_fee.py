@@ -9,6 +9,7 @@ def permu(k):
 
         for i in range(1, N):
             fin = result + [0]
+            print(fin)
 
             for f in range(1, len(fin)-1):
                 fee_sum += arr[fin[f]][fin[f+1]]
